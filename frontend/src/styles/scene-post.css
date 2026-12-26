@@ -1,0 +1,488 @@
+/* =========================================================
+   Redesigned Post-Projects ML Scenes:
+   Publications (ARC-AGI-2 Dossier), Skills (Layer Matrix),
+   Articles (Research Index), Contact (Minimal Endpoint Band)
+   Dark ground (#060708), single accent (#22c55e)
+   ========================================================= */
+
+.ml-scene {
+  padding-block: clamp(64px, 8vw, 108px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  scroll-margin-top: var(--nav-h);
+}
+
+.ml-scene__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.ml-scene__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #22c55e;
+}
+
+.ml-scene__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.ml-scene__title {
+  margin-top: 6px;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f4f4f5;
+  line-height: 1.1;
+}
+
+.ml-scene__sub {
+  max-width: 480px;
+  font-size: 0.92rem;
+  color: #c5cdd5;
+  line-height: 1.55;
+}
+
+/* ---------- PUBLICATIONS: Research Dossier + ARC-AGI-2 Grid ---------- */
+.pub-dossier {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 10px;
+  background: rgba(13, 16, 15, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 2px solid #22c55e;
+}
+
+.pub-arc {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #060708;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pub-arc__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #22c55e;
+}
+
+.pub-arc__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arc-cell {
+  fill: #131816;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.arc-cell--on {
+  fill: rgba(34, 197, 94, 0.28);
+  stroke: #22c55e;
+}
+
+.arc-cell--out {
+  fill: #22c55e;
+  stroke: #86efac;
+}
+
+.arc-caption {
+  fill: #9ca3af;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.pub-arc__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.pub-arc__meta strong {
+  color: #f4f4f5;
+}
+
+.pub-dossier__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pub-dossier__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pub-dossier__title {
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: #f4f4f5;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pub-dossier__authors {
+  font-size: 0.88rem;
+  color: #b4bcc4;
+}
+
+.pub-dossier__authors a {
+  text-decoration: none;
+  color: #f4f4f5;
+}
+
+.pub-dossier__authors a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-dossier__authors .is-me {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.pub-dossier__takeaways {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pub-dossier__takeaways li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.86rem;
+  color: #b4bcc4;
+  line-height: 1.5;
+}
+
+.pub-dossier__takeaways li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #22c55e;
+  font-family: var(--font-mono);
+}
+
+.pub-dossier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------- SKILLS: Layer Weight Matrix (4 Horizontal Layers) ---------- */
+.skills-matrix {
+  display: grid;
+  gap: 14px;
+}
+
+.skill-layer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: rgba(13, 16, 15, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.skill-layer__bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #22c55e;
+  transform-origin: top center;
+}
+
+.skill-layer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.skill-layer__id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #22c55e;
+  text-transform: uppercase;
+}
+
+.skill-layer__name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  line-height: 1.3;
+}
+
+.skill-layer__desc {
+  font-size: 0.8rem;
+  color: #828b92;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.skill-layer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 8px;
+}
+
+.skill-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  background: #060708;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #f4f4f5;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.skill-token:hover {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.skill-token__detail {
+  color: #828b92;
+  font-size: 0.68rem;
+}
+
+/* ---------- ARTICLES: Editorial Research Index ---------- */
+.articles-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.article-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.article-row__link {
+  display: grid;
+  grid-template-columns: 44px 160px 1fr 28px;
+  align-items: baseline;
+  gap: 12px 20px;
+  padding: 22px 12px;
+  text-decoration: none;
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.article-row__link:hover {
+  background: rgba(34, 197, 94, 0.05);
+  padding-left: 18px;
+}
+
+.article-row__num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #22c55e;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-row__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a3adb5;
+}
+
+.article-row__content h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  line-height: 1.35;
+}
+
+.article-row__content p {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: #c5cdd5;
+  line-height: 1.55;
+}
+
+.article-row__arrow {
+  color: #71717a;
+  justify-self: end;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.article-row__link:hover .article-row__arrow {
+  color: #22c55e;
+  transform: translateX(4px);
+}
+
+/* ---------- CONTACT: Minimal Closing Endpoint Band ---------- */
+.contact-band {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 10px;
+  background: rgba(13, 16, 15, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.contact-band__headline {
+  margin-top: 12px;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f4f4f5;
+  line-height: 1.1;
+}
+
+.contact-band__sub {
+  margin-top: 12px;
+  font-size: 0.94rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  max-width: 44ch;
+}
+
+.contact-endpoints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-endpoint {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-endpoint a {
+  display: grid;
+  grid-template-columns: 22px 92px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 10px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.contact-endpoint a:hover {
+  background: rgba(34, 197, 94, 0.06);
+  padding-left: 16px;
+}
+
+.contact-endpoint__icon {
+  color: #22c55e;
+  font-size: 0.95rem;
+}
+
+.contact-endpoint__key {
+  color: #b8c4ce;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+
+.contact-endpoint__val {
+  color: #f4f4f5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-endpoint__arrow {
+  color: #71717a;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-endpoint a:hover .contact-endpoint__arrow {
+  color: #22c55e;
+  transform: translateX(4px);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .pub-dossier,
+  .skill-layer,
+  .contact-band {
+    grid-template-columns: 1fr;
+  }
+
+  .article-row__link {
+    grid-template-columns: 32px 1fr 22px;
+  }
+
+  .article-row__tag {
+    grid-column: 2;
+    margin-bottom: -6px;
+  }
+
+  .article-row__content {
+    grid-column: 2;
+  }
+
+  .article-row__arrow {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    align-self: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .pub-dossier,
+  .skill-layer,
+  .contact-band {
+    padding: 18px 16px;
+  }
+
+  .contact-endpoint a {
+    grid-template-columns: 20px 1fr 16px;
+  }
+
+  .contact-endpoint__key {
+    display: none;
+  }
+}

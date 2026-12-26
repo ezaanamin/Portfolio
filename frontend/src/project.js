@@ -1,24 +1,16 @@
-export const ProjectsDesc=[
-    {
-      "name": "Heal Together",
-      "description": "A social media platform for building supportive communities, utilizing Neo4j, Redis, and the MERN stack.",
-      "github": "https://github.com/ezaanamin/Heal-Together"
-    },
-    {
-      "name": "Restaurant Admin Panel",
-      "description": "A web-based application for managing restaurant operations using the MERN stack and WebSocket technology.",
-      "github": "https://github.com/ezaanamin/Resturant-Admin-Panel"
-    },
-    {
-      "name": "Restaurant Rider Panel",
-      "description": "A mobile application for restaurant riders to manage orders using React Native, Redux, and WebSocket.",
-      "github": "https://github.com/ezaanamin/Restaurant-Rider-Panel"
-    },
-  
-    {
-      "name": "Restaurant User-Facing Panel",
-      "description": "A web application allowing customers to interact with a restaurant, place orders, and track order status using the MERN stack.",
-      "github": "https://github.com/ezaanamin/Resturant-User-Facing-Panel"
-    }
-  ]
-  
+export const ProjectsDesc = [
+  {
+    name: "Heal Together — Graph-Backed Community Platform",
+    domain: "Distributed Systems & Graphs",
+    description: "A mental health and community support platform engineered with Neo4j graph database, Redis caching, and the MERN stack for high-concurrency real-time relationship modeling.",
+    tech: ["Neo4j", "Redis", "Node.js", "Express", "React.js", "WebSockets"],
+    github: "https://github.com/ezaanamin/Heal-Together"
+  },
+  {
+    name: "Distributed Restaurant Operations & Rider Dispatch",
+    domain: "Real-Time Systems & Mobile",
+    description: "A synchronized tripartite system (Admin Panel, Customer App, and Rider Mobile Dispatch) powered by WebSockets, React Native, and Redux for live geospatial order routing and state synchronization.",
+    tech: ["React Native", "WebSockets", "Node.js", "Redux", "React.js"],
+    github: "https://github.com/ezaanamin/Resturant-Admin-Panel"
+  }
+];

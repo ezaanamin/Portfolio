@@ -1,36 +1,29 @@
+# Ezaan Amin — Machine Learning & AI Engineering Portfolio
 
-# Portfolio Website with Node.js Blog
+Personal portfolio and research showcase of **Ezaan Amin**, Machine Learning Engineer & IEEE Published Researcher.
 
-## Overview
-This is my personal portfolio website with a blog section built using the MERN stack (MongoDB, Express.js, React.js, Node.js). It showcases my skills, projects, an "About Me" section, a contact form, and a blog where I share my thoughts and experiences related to software development.
-
-## Table of Contents
-1. [Features](#features)
-2. [Tech Stack](#tech-stack)
-3. [Installation](#installation)
-4. [Usage](#usage)
-5. [Folder Structure](#folder-structure)
-6. [Contributing](#contributing)
-7. [License](#license)
-
-## Features
-- Single-page application with multiple sections: Home, About Me, Skills, Projects, Blog, and Contact Me.
-- Blog section powered by Node.js for backend and React.js for frontend rendering.
-- Responsive design for a seamless experience on various devices.
-- Contact form for easy communication.
+## Highlights
+- **IEEE Research:** *"Is Reasoning in LLMs and AGI an Illusion or Reality?"* ([IEEE Xplore Doc ID: 11363969](https://ieeexplore.ieee.org/document/11363969))
+- **Computer Vision:** FreshScan AI (YOLO11 retail checkout, synthetic data pipeline boosting mAP50 from 0.053 to 0.940)
+- **Local Voice AI & Agents:** Elystra Voice (sub-second streaming pipeline with Whisper STT & Kokoro TTS)
+- **NLP & Transformers:** Elystra Intent Router (82.9% accuracy, 43k samples trained)
+- **Production MLOps:** Sentinel Multimodal Moderation (PyTorch MobileNetV2 + FastAPI + Docker + AWS) and Aurestra (OCR + RAG)
 
 ## Tech Stack
-- **Frontend:**
-  - React.js
-  - HTML5
-  - CSS3
-  - JavaScript
+- **AI / ML Focus:** PyTorch, YOLO11, Transformers, OpenCV, Whisper, Kokoro v1.0, Ollama, RAG Pipelines
+- **Backend & MLOps:** FastAPI, Docker, AWS, PostgreSQL, Redis, REST APIs, Microservices
+- **Frontend / Client:** React.js, React Native, Styled Components, Framer Motion
 
-- **Backend:**
-  - Node.js
-  - Express.js
+## Getting Started
 
-- **Database:**
-  - MongoDB
+```bash
+cd frontend
+npm install
+npm start
+```
+Runs the application locally at `http://localhost:3000`.
 
-
+To build for production:
+```bash
+npm run build
+```

@@ -1,0 +1,302 @@
+/* =========================================================
+   Scene 6: Experience — Scroll-Drawn Training Curve (Desktop)
+   Simple Vertical Timeline (Mobile) + Calm Post-Projects Backdrop
+   ========================================================= */
+
+.post-projects {
+  position: relative;
+  background-color: transparent;
+  background-image:
+    radial-gradient(rgba(34, 197, 94, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.exp-section {
+  padding-block: clamp(64px, 8vw, 104px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  scroll-margin-top: var(--nav-h);
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.exp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #22c55e;
+}
+
+.exp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.exp-title {
+  margin-top: 6px;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f4f4f5;
+}
+
+.exp-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+}
+
+/* Desktop SVG Training Curve */
+.exp-curve-wrap {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 12px 8px 4px;
+  border-radius: 8px;
+  background: rgba(13, 16, 15, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.exp-curve-svg {
+  display: block;
+  width: 100%;
+  height: 165px;
+  overflow: visible;
+}
+
+.exp-axis {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+}
+
+.exp-grid {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.exp-path-ghost {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 2;
+}
+
+.exp-path-active {
+  fill: none;
+  stroke: #22c55e;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.45));
+}
+
+.exp-node__core {
+  fill: #060708;
+  stroke: #22c55e;
+  stroke-width: 2.5;
+}
+
+.exp-node--current .exp-node__core {
+  fill: #22c55e;
+}
+
+.exp-node__pulse {
+  fill: rgba(34, 197, 94, 0.22);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: checkpoint-pulse 2s ease-in-out infinite;
+}
+
+@keyframes checkpoint-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.7; }
+  50% { transform: scale(1.45); opacity: 0.15; }
+}
+
+/* Desktop dynamic-column Checkpoints (up to 4 columns per row) */
+.exp-checkpoints {
+  display: grid;
+  grid-template-columns: repeat(var(--exp-cols, 4), minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.exp-card {
+  position: relative;
+  padding: 18px 18px 20px;
+  border-radius: 8px;
+  background: rgba(13, 16, 15, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-card--current {
+  border-color: rgba(34, 197, 94, 0.45);
+  box-shadow: 0 0 24px -14px rgba(34, 197, 94, 0.45);
+}
+
+.exp-card__rail-dot {
+  display: none;
+}
+
+.exp-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exp-card__period {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #b8c2cc;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-card__now {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #22c55e;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.exp-card__role {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  line-height: 1.3;
+}
+
+.exp-card__company {
+  font-size: 0.82rem;
+  color: #22c55e;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.exp-card__loc {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.exp-card__lines {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #d1d8df;
+}
+
+/* Compact Education band */
+.exp-edu {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: rgba(13, 16, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exp-edu__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.exp-edu__icon {
+  color: #22c55e;
+  font-size: 1.15rem;
+  flex: none;
+}
+
+.exp-edu__left strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #f4f4f5;
+}
+
+.exp-edu__left span {
+  display: block;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Mobile (< 860px): Simple Vertical Timeline (hide SVG curve) */
+@media (max-width: 859px) {
+  .exp-curve-wrap {
+    display: none;
+  }
+
+  .exp-checkpoints {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 26px;
+  }
+
+  .exp-checkpoints::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), #22c55e);
+  }
+
+  .exp-card__rail-dot {
+    display: block;
+    position: absolute;
+    left: -25px;
+    top: 22px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #060708;
+    border: 2px solid #22c55e;
+  }
+
+  .exp-card--current .exp-card__rail-dot {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-node__pulse {
+    animation: none;
+  }
+}
