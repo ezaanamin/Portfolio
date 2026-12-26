@@ -228,7 +228,12 @@ function Experience() {
               <span className="exp-card__rail-dot" aria-hidden="true" />
               <div className="exp-card__meta">
                 <span className="exp-card__period">{cp.period}</span>
-                {cp.isCurrent && <span className="exp-card__now">Current</span>}
+                <div className="exp-card__badges">
+                  {cp.employmentType && cp.employmentType.toLowerCase() !== "other" && (
+                    <span className="exp-card__type">{cp.employmentType}</span>
+                  )}
+                  {cp.isCurrent && <span className="exp-card__now">Current</span>}
+                </div>
               </div>
               <h3 className="exp-card__role">{cp.role}</h3>
               <p className="exp-card__company">
