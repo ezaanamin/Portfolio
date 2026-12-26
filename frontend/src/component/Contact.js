@@ -11,7 +11,7 @@ const CONTACT_METHODS = [
   {
     icon: FaFileDownload,
     label: "Resume / CV",
-    value: "Download PDF (Live from SmartApply)",
+    value: "Download PDF",
     href: `${SMARTAPPLY_API_BASE}/users/me/resume/export-pdf`,
   },
   {

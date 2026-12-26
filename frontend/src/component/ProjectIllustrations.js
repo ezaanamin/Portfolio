@@ -13,7 +13,6 @@ function ProjectIllustration({ projectId, active, title }) {
       <div className={cls} aria-label="Illustration of Elyestra intent routing pipeline">
         <div className="proj-illus__bar">
           <span className="proj-illus__badge">ILLUSTRATION · INTENT ROUTER</span>
-          <span className="proj-illus__sub">Not a live demo</span>
         </div>
         <svg viewBox="0 0 360 124" className="proj-illus__svg" role="img" aria-hidden="true">
           {/* Input box */}
@@ -58,7 +57,6 @@ function ProjectIllustration({ projectId, active, title }) {
       <div className={cls} aria-label="Illustration of FreshScan AI shelf object detection">
         <div className="proj-illus__bar">
           <span className="proj-illus__badge">ILLUSTRATION · YOLO11 DETECTION</span>
-          <span className="proj-illus__sub">Not a live demo</span>
         </div>
         <svg viewBox="0 0 360 124" className="proj-illus__svg" role="img" aria-hidden="true">
           {/* Shelf lines */}
@@ -96,7 +94,6 @@ function ProjectIllustration({ projectId, active, title }) {
       <div className={cls} aria-label="Illustration of Sentinel moderation scan, blur, and flag">
         <div className="proj-illus__bar">
           <span className="proj-illus__badge">ILLUSTRATION · MODERATION PIPELINE</span>
-          <span className="proj-illus__sub">Not a live demo</span>
         </div>
         <svg viewBox="0 0 360 124" className="proj-illus__svg" role="img" aria-hidden="true">
           <defs>
@@ -141,7 +138,6 @@ function ProjectIllustration({ projectId, active, title }) {
       <div className={cls} aria-label="Illustration of Aurestra receipt OCR to JSON extraction">
         <div className="proj-illus__bar">
           <span className="proj-illus__badge">ILLUSTRATION · RECEIPT → JSON</span>
-          <span className="proj-illus__sub">Not a live demo</span>
         </div>
         <svg viewBox="0 0 360 124" className="proj-illus__svg" role="img" aria-hidden="true">
           {/* Paper receipt */}
@@ -175,7 +171,6 @@ function ProjectIllustration({ projectId, active, title }) {
     <div className={cls} aria-label={`Illustration of ${title || "project"} pipeline`}>
       <div className="proj-illus__bar">
         <span className="proj-illus__badge">ILLUSTRATION · {label}</span>
-        <span className="proj-illus__sub">Synced from SmartApply</span>
       </div>
       <svg viewBox="0 0 360 124" className="proj-illus__svg" role="img" aria-hidden="true">
         <rect x="12" y="34" width="88" height="56" rx="5" className="il-box" />
