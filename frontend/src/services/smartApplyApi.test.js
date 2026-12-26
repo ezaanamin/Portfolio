@@ -77,8 +77,8 @@ describe("smartApplyApi adapters", () => {
     expect(result[1].location).toBe("Remote");
     expect(result[0].countTowardTotal).toBe(false);
 
-    // Apr 2025 -> Dec 2026 = 20 months = 1 yr 8 mos
-    expect(computeTotalExperience(result, now)).toBe("1 yr 8 mos");
+    // Apr 2025 -> Dec 2026 inclusive = 21 months = 1 yr 9 mos
+    expect(computeTotalExperience(result, now)).toBe("1 yr 9 mos");
   });
 
   test("normalizes SmartApply projects with dynamic neuron codes, deduplicated links, and illustration fallback", () => {

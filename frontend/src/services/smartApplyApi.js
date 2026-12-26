@@ -144,19 +144,20 @@ export function computeTotalExperience(normalizedExperiences, now = new Date()) 
         : nowIndex;
       return [start, end];
     })
-    .filter(([s, e]) => e > s)
+    .filter(([s, e]) => e >= s)
     .sort((a, b) => a[0] - b[0]);
 
   const merged = [];
   for (const [s, e] of intervals) {
-    if (!merged.length || s > merged[merged.length - 1][1]) {
+    if (!merged.length || s > merged[merged.length - 1][1] + 1) {
       merged.push([s, e]);
     } else {
       merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], e);
     }
   }
 
-  const totalMonths = merged.reduce((sum, [s, e]) => sum + (e - s), 0);
+  // Inclusive month count (matches SmartApply Desktop & Backend)
+  const totalMonths = merged.reduce((sum, [s, e]) => sum + (e - s + 1), 0);
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
   const parts = [];
