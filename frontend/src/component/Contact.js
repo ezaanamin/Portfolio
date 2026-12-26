@@ -35,8 +35,8 @@ const CONTACT_METHODS = [
   {
     icon: FaWhatsapp,
     label: "WhatsApp",
-    value: "+92 341 4626529",
-    href: "https://wa.me/923414626529",
+    value: "+92 314 6265297",
+    href: "https://wa.me/923146265297",
   },
 ];
 
