@@ -1,12 +1,19 @@
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub, FaArrowRight } from "react-icons/fa";
+import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub, FaArrowRight, FaFileDownload } from "react-icons/fa";
+import { SMARTAPPLY_API_BASE } from "../services/smartApplyApi";
 import "../styles/scene-post.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CONTACT_METHODS = [
+  {
+    icon: FaFileDownload,
+    label: "Resume / CV",
+    value: "Download PDF (Live from SmartApply)",
+    href: `${SMARTAPPLY_API_BASE}/users/me/resume/export-pdf`,
+  },
   {
     icon: FaEnvelope,
     label: "Email",
@@ -79,7 +86,7 @@ function Contact() {
               Let&apos;s build production ML.
             </h2>
             <p className="contact-band__sub">
-              Open to Machine Learning Engineer roles, computer vision &amp; LLM systems work, and research collaborations.
+              Open to international Machine Learning Engineer roles (open to relocation), computer vision &amp; LLM systems work, and research collaborations.
             </p>
           </div>
 

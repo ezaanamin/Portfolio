@@ -1,8 +1,20 @@
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FaArrowDown, FaEnvelope, FaFileDownload, FaGithub, FaGlobe, FaLinkedin } from "react-icons/fa";
 import PortraitCutout from "../images/ezaan-cutout.png";
+import { SMARTAPPLY_API_BASE } from "../services/smartApplyApi";
 import "../styles/scene-input.css";
+
+const CORE_SKILLS = [
+  "PyTorch",
+  "Computer Vision",
+  "Local LLMs & RAG",
+  "Speech ML",
+  "FastAPI · Docker · AWS",
+];
+
+const CV_DOWNLOAD_URL = `${SMARTAPPLY_API_BASE}/users/me/resume/export-pdf`;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -238,6 +250,57 @@ function SceneInput() {
             based in Lahore, Pakistan. I train, evaluate, and deploy PyTorch
             computer vision models, local LLM &amp; RAG systems, and low-latency
             speech pipelines.
+          </p>
+
+          <ul className="scene-input__skills" aria-label="Core ML skills">
+            {CORE_SKILLS.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+
+          <div className="scene-input__actions">
+            <a href="#projects" className="btn btn--primary btn--sm">
+              <FaArrowDown aria-hidden="true" /> View Projects
+            </a>
+            <a
+              href={CV_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--secondary btn--sm"
+            >
+              <FaFileDownload aria-hidden="true" /> Download CV
+            </a>
+            <div className="scene-input__quick-links" aria-label="Direct links">
+              <a
+                href="https://github.com/ezaanamin"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+              >
+                <FaGithub aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ezaan-amin-dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <FaLinkedin aria-hidden="true" />
+              </a>
+              <a
+                href="mailto:ezaan.amin@gmail.com"
+                aria-label="Email"
+                title="ezaan.amin@gmail.com"
+              >
+                <FaEnvelope aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <p className="scene-input__availability">
+            <FaGlobe aria-hidden="true" /> Open to international opportunities &amp; relocation
           </p>
         </div>
 

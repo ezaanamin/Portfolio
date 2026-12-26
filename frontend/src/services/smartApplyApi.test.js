@@ -134,7 +134,40 @@ describe("smartApplyApi adapters", () => {
     // Deduplicates identical repository_url and github_url
     expect(result[1].links).toHaveLength(2);
     expect(result[1].links[0].kind).toBe("github");
-    expect(result[1].links[1].kind).toBe("external");
+    expect(result[1].links[1].kind).toBe("demo");
+  });
+
+  test("prefers custom SmartApply portfolio_buttons from project_metadata.facet_metadata", () => {
+    const result = normalizeProjects([
+      {
+        id: "p-custom",
+        name: "FreshScan AI — Autonomous Retail Checkout",
+        repository_url: "https://github.com/ezaanamin/FreshScan-AI",
+        project_metadata: {
+          facet_metadata: {
+            portfolio_buttons: [
+              "View Demo||https://demo.freshscan.ai||primary||demo",
+              "Visit Website||https://freshscan.ai||secondary||website",
+            ],
+          },
+        },
+      },
+    ]);
+
+    expect(result[0].links).toEqual([
+      {
+        label: "View Demo",
+        url: "https://demo.freshscan.ai",
+        variant: "primary",
+        kind: "demo",
+      },
+      {
+        label: "Visit Website",
+        url: "https://freshscan.ai",
+        variant: "secondary",
+        kind: "website",
+      },
+    ]);
   });
 
   test("handles multi-digit neuron codes, short names, illustration keys, and education", () => {

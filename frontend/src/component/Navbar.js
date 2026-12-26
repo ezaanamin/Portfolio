@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
 
 const LINKS = [
+  ['projects', 'Projects'],
   ['experience', 'Experience'],
   ['publications', 'Publication'],
   ['contact', 'Contact']

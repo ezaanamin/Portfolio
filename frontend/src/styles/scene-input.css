@@ -212,6 +212,72 @@
   text-decoration-color: #4ade80;
 }
 
+.scene-input__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.scene-input__skills li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(13, 16, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.scene-input__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.scene-input__quick-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scene-input__quick-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  color: #cbd5e1;
+  background: rgba(13, 16, 15, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.scene-input__quick-links a:hover {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.scene-input__availability {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #86efac;
+  letter-spacing: 0.04em;
+}
+
 /* Scroll cue — separated cleanly below bio */
 .scene-input__cue {
   z-index: 4;
@@ -239,41 +305,74 @@
   50% { opacity: 0.35; transform: scaleY(0.65); }
 }
 
-/* Mobile Layout Tuning */
+/* Mobile Layout Tuning — compact hero so CTA & skills stay visible on first screen */
 @media (max-width: 767px) {
   .scene-input__stage {
-    padding: calc(var(--nav-h) + 14px) 16px 24px;
+    padding: calc(var(--nav-h) + 10px) 16px 18px;
+    justify-content: center;
+    gap: 8px;
   }
 
   .scene-input__canvas {
-    min-height: 310px;
+    flex: 0 0 auto;
+    min-height: 205px;
     transform-style: flat;
   }
 
   .scene-input__word {
-    font-size: clamp(2.5rem, 12vw, 3.8rem);
+    font-size: clamp(2.1rem, 10.5vw, 3.2rem);
     transform-style: flat;
   }
 
   .scene-input__word--left {
-    top: 14%;
-    transform: translate(-60%, -50%);
+    top: 15%;
+    transform: translate(-58%, -50%);
     z-index: 3;
   }
 
   .scene-input__word--right {
     top: 86%;
-    transform: translate(-40%, -50%);
-    -webkit-text-stroke: 1.4px rgba(244, 244, 245, 0.92);
+    transform: translate(-42%, -50%);
+    -webkit-text-stroke: 1.3px rgba(244, 244, 245, 0.92);
     z-index: 3;
   }
 
   .scene-input__portrait-wrap {
-    width: clamp(200px, 58vw, 275px);
+    width: clamp(150px, 42vw, 205px);
   }
 
   .scene-input__about {
-    margin-top: 4px;
+    margin-top: 2px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .scene-input__bio {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .scene-input__skills {
+    margin-top: 8px;
+    gap: 5px;
+  }
+
+  .scene-input__skills li {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+  }
+
+  .scene-input__actions {
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .scene-input__cue {
+    margin-top: 8px;
+  }
+
+  .scene-input__cue-line {
+    height: 18px;
   }
 }
 

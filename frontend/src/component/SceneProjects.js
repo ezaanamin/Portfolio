@@ -1,7 +1,14 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaExternalLinkAlt, FaGithub, FaLinkedin } from "react-icons/fa";
+import {
+  FaBookOpen,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaGlobe,
+  FaLinkedin,
+  FaPlay,
+} from "react-icons/fa";
 import { useSmartApplyData } from "../hooks/useSmartApplyData";
 import ProjectIllustration from "./ProjectIllustrations";
 import { neuralState, setNeuralStage } from "../neuralState";
@@ -278,25 +285,28 @@ function SceneProjects() {
 
                   {project.links && project.links.length > 0 && (
                     <div className="diag-card__actions">
-                      {project.links.map((item) => {
-                        const isGithub = item.kind === "github";
-                        const isLinkedin = item.kind === "linkedin";
+                      {project.links.map((item, linkIdx) => {
+                        const kind = item.kind || "external";
+                        const isPrimary =
+                          item.variant === "primary" ||
+                          (!item.variant && kind === "github");
+                        const renderIcon = () => {
+                          if (kind === "github") return <FaGithub aria-hidden="true" />;
+                          if (kind === "linkedin") return <FaLinkedin aria-hidden="true" />;
+                          if (kind === "demo") return <FaPlay aria-hidden="true" />;
+                          if (kind === "website") return <FaGlobe aria-hidden="true" />;
+                          if (kind === "paper") return <FaBookOpen aria-hidden="true" />;
+                          return <FaExternalLinkAlt aria-hidden="true" />;
+                        };
                         return (
                           <a
-                            key={item.url}
+                            key={`${item.url}-${linkIdx}`}
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`btn ${isGithub ? "btn--primary" : "btn--secondary"} btn--sm`}
+                            className={`btn ${isPrimary ? "btn--primary" : "btn--secondary"} btn--sm`}
                           >
-                            {isGithub ? (
-                              <FaGithub aria-hidden="true" />
-                            ) : isLinkedin ? (
-                              <FaLinkedin aria-hidden="true" />
-                            ) : (
-                              <FaExternalLinkAlt aria-hidden="true" />
-                            )}{" "}
-                            {item.label}
+                            {renderIcon()} {item.label}
                           </a>
                         );
                       })}

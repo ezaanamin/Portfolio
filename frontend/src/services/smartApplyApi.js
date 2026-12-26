@@ -263,32 +263,76 @@ function formatProjectTypeLabel(projectType) {
   return projectType.trim();
 }
 
+export function parsePortfolioButtons(project) {
+  const rawList =
+    project?.project_metadata?.facet_metadata?.portfolio_buttons ||
+    project?.portfolio_buttons;
+  if (!Array.isArray(rawList) || rawList.length === 0) return [];
+
+  const seenUrls = new Set();
+  const parsed = [];
+
+  for (const entry of rawList) {
+    let label = "";
+    let url = "";
+    let variant = "secondary";
+    let icon = "external";
+
+    if (typeof entry === "string") {
+      const parts = entry.split("||").map((p) => p.trim());
+      label = parts[0] || "";
+      url = parts[1] || "";
+      variant = parts[2] === "primary" ? "primary" : "secondary";
+      icon = parts[3] || "external";
+    } else if (entry && typeof entry === "object") {
+      label = String(entry.label || "").trim();
+      url = String(entry.url || "").trim();
+      variant = entry.variant === "primary" ? "primary" : "secondary";
+      icon = String(entry.icon || "external").trim().toLowerCase();
+    }
+
+    if (!label || !url) continue;
+    const key = `${label.toLowerCase()}|${url.toLowerCase()}`;
+    if (seenUrls.has(key)) continue;
+    seenUrls.add(key);
+
+    parsed.push({ label, url, variant, kind: icon });
+  }
+
+  return parsed;
+}
+
 function buildProjectLinks(item) {
+  const customButtons = parsePortfolioButtons(item);
+  if (customButtons.length > 0) {
+    return customButtons;
+  }
+
   const links = [];
   const seenUrls = new Set();
 
-  const pushLink = (url, label, kind) => {
+  const pushLink = (url, label, kind, variant = "secondary") => {
     if (!url || typeof url !== "string") return;
     const cleaned = url.trim();
     if (!cleaned || seenUrls.has(cleaned.toLowerCase())) return;
     seenUrls.add(cleaned.toLowerCase());
-    links.push({ label, url: cleaned, kind });
+    links.push({ label, url: cleaned, kind, variant });
   };
 
   if (Array.isArray(item.githubLinks)) {
-    item.githubLinks.forEach((g) => pushLink(g?.url, g?.label || "GitHub", "github"));
+    item.githubLinks.forEach((g) => pushLink(g?.url, g?.label || "GitHub", "github", "primary"));
   }
-  pushLink(item.repository_url, "GitHub Repo", "github");
-  pushLink(item.github_url, "GitHub Repo", "github");
-  pushLink(item.github, "GitHub Repo", "github");
+  pushLink(item.repository_url, "GitHub Repo", "github", "primary");
+  pushLink(item.github_url, "GitHub Repo", "github", "primary");
+  pushLink(item.github, "GitHub Repo", "github", "primary");
 
-  pushLink(item.live_url, "Live Demo", "external");
-  pushLink(item.project_url, "Project Link", "external");
-  pushLink(item.url, "View Project", "external");
-  pushLink(item.link, "View Project", "external");
+  pushLink(item.live_url, "View Demo", "demo", "secondary");
+  pushLink(item.project_url, "Visit Website", "website", "secondary");
+  pushLink(item.url, "View Project", "external", "secondary");
+  pushLink(item.link, "View Project", "external", "secondary");
 
   if (item.linkedin) {
-    pushLink(item.linkedin, item.linkedinLabel || "Deep Dive", "linkedin");
+    pushLink(item.linkedin, item.linkedinLabel || "Deep Dive", "linkedin", "secondary");
   }
 
   return links;
