@@ -69,6 +69,19 @@
   box-shadow: 0 0 8px #22c55e;
 }
 
+@media (max-width: 640px) {
+  .scene-hidden__node-label {
+    padding: 5px 10px;
+    gap: 6px;
+    font-size: 0.76rem;
+  }
+
+  .scene-hidden__topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
 .scene-hidden__hud {
   position: relative;
   z-index: 2;

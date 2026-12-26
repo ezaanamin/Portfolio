@@ -45,10 +45,60 @@ function SceneProjects() {
     };
   }, []);
 
-  // Z-Axis Depth Push on Desktop (dynamically adapts to any SmartApply project count)
+  // Z-Axis Depth Push on Desktop + Scroll-Triggered Reveal & Active Tracking on Mobile
   useLayoutEffect(() => {
     cardRefs.current = cardRefs.current.slice(0, count);
-    if (reducedMotion || isMobile || count === 0) return undefined;
+    if (reducedMotion || count === 0) return undefined;
+
+    if (isMobile) {
+      const ctx = gsap.context(() => {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top 70%",
+          end: "bottom 30%",
+          onEnter: () => setNeuralStage("projects"),
+          onEnterBack: () => setNeuralStage("projects"),
+          onLeaveBack: () => setNeuralStage("hidden"),
+          onLeave: () => setNeuralStage("post"),
+        });
+
+        cardRefs.current.forEach((el, idx) => {
+          if (!el) return;
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 28, scale: 0.97 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.55,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 62%",
+            end: "bottom 38%",
+            onEnter: () => {
+              setActiveIdx(idx);
+              neuralState.projectsFloatIdx = count > 1 ? (idx / (count - 1)) * 3 : 0;
+            },
+            onEnterBack: () => {
+              setActiveIdx(idx);
+              neuralState.projectsFloatIdx = count > 1 ? (idx / (count - 1)) * 3 : 0;
+            },
+          });
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    }
 
     // Hold each project card flat & centered longer, with crisp transitions between cards
     const easeFocus = (t) => {

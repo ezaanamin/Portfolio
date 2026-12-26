@@ -41,21 +41,17 @@ function SceneHiddenLayers() {
   const titleBarRef = useRef(null);
   const labelRefs = useRef([]);
 
-  const [isSimpleMode, setIsSimpleMode] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false
-  );
+  const [isSimpleMode, setIsSimpleMode] = useState(false);
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
 
   useEffect(() => {
-    if (typeof window === "undefined") return undefined;
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setIsSimpleMode(mqMotion.matches || window.innerWidth < 768);
+    const update = () => setIsSimpleMode(mqMotion.matches);
     update();
     mqMotion.addEventListener("change", update);
-    window.addEventListener("resize", update);
     return () => {
       mqMotion.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
     };
   }, []);
 
@@ -82,9 +78,12 @@ function SceneHiddenLayers() {
 
       const heroIds = heroNodeIndices[layerIdx] || [];
       // Safe inset margins so labels NEVER overlap top HUD or clip off left/right edges
-      const padX = Math.min(200, Math.max(145, w * 0.15));
-      const padTop = 205;
-      const padBottom = 165;
+      const isNarrow = w < 640;
+      const padX = isNarrow
+        ? Math.min(92, Math.max(72, w * 0.22))
+        : Math.min(200, Math.max(145, w * 0.15));
+      const padTop = isNarrow ? 175 : 205;
+      const padBottom = isNarrow ? 140 : 165;
 
       for (let k = 0; k < 4; k++) {
         const el = labelRefs.current[k];

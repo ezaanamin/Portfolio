@@ -265,20 +265,16 @@ export function getActiveLayerState(progress) {
 
 function NeuralCanvas() {
   const hostRef = useRef(null);
-  const [disabled, setDisabled] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false
-  );
+  const [disabled, setDisabled] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return undefined;
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const check = () => setDisabled(mq.matches || window.innerWidth < 768);
+    const check = () => setDisabled(mq.matches);
     check();
     mq.addEventListener("change", check);
-    window.addEventListener("resize", check);
     return () => {
       mq.removeEventListener("change", check);
-      window.removeEventListener("resize", check);
     };
   }, []);
 

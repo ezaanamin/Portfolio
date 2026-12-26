@@ -130,6 +130,31 @@ function Experience() {
         }
       );
 
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (max-width: 859px)",
+        () => {
+          cardRefs.current.forEach((el) => {
+            if (!el) return;
+            gsap.fromTo(
+              el,
+              { opacity: 0, x: -18, y: 12 },
+              {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 88%",
+                  once: true,
+                },
+              }
+            );
+          });
+        }
+      );
+
       return () => mm.revert();
     }, sectionRef);
 

@@ -11,21 +11,17 @@ function SceneEncoding() {
   const stageRef = useRef(null);
   const barFillRef = useRef(null);
   const pctTextRef = useRef(null);
-  const [reducedMotion, setReducedMotion] = useState(
-    typeof window !== "undefined" ? window.innerWidth < 768 : false
-  );
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [stagePhase, setStagePhase] = useState("SAMPLING INPUT PIXELS");
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches || window.innerWidth < 768);
+    const update = () => setReducedMotion(mq.matches);
     update();
     mq.addEventListener("change", update);
-    window.addEventListener("resize", update);
     return () => {
       mq.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
     };
   }, []);
 
